@@ -1,0 +1,829 @@
+flowMeta:
+  name: 工作流20260118005612
+  description: 帮我开发一个多语言翻译工作流：开始接收用户原始文本，然后将文本翻译为英文、日文、韩文，之后再进行质量检查校对，完成后将格式统一处理，最终输出输出多语言版本。
+  avatarIcon: https://openres.xfyun.cn/xfyundoc/2026-01-13/9160e595-909d-4834-b9cc-875baebfcf3a/1768290621275/6%402x.png
+  avatarColor: '#FFEAD5'
+  advancedConfig: '{"prologue":{"enabled":true,"inputExample":["","",""]},"needGuide":false}'
+  category: 17
+  dslVersion: v1
+flowData:
+  nodes:
+  - id: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+    dragging: false
+    selected: false
+    width: 255
+    height: 73
+    position:
+      x: 0
+      y: 238.78178683194244
+    positionAbsolute:
+      x: 30
+      y: 286.5
+    type: 开始节点
+    data:
+      allowInputReference: false
+      allowOutputReference: true
+      label: 开始
+      references: [
+        ]
+      status: ''
+      nodeMeta:
+        aliasName: 开始节点
+        nodeType: 基础节点
+      inputs: [
+        ]
+      outputs:
+      - id: 6f8c4cd2-073a-432f-84ba-76622aff5e10
+        name: AGENT_USER_INPUT
+        nameErrMsg: ''
+        schema:
+          type: string
+          properties: [
+            ]
+          default: 用户本轮对话输入内容
+        required: true
+        deleteDisabled: true
+      nodeParam:
+        setAnswerContentErrMsg: 输出中变量名校验不通过,自动生成JSON失败
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/start-node-icon.png
+      description: 工作流的开启节点，用于定义流程调用所需的业务变量信息。
+      updatable: false
+  - id: node-end::cda617af-551e-462e-b3b8-3bb9a041bf88
+    dragging: false
+    selected: false
+    width: 255
+    height: 73
+    position:
+      x: 1852.063681862571
+      y: 238.78178683194244
+    positionAbsolute:
+      x: 330
+      y: 286.5
+    type: 结束节点
+    data:
+      allowInputReference: true
+      allowOutputReference: false
+      label: 结束
+      references:
+      - children:
+        - references:
+          - originId: spark-llm::0684dc85-57de-4259-9200-2922c7c56c28
+            id: f545dbbd-c3d5-406b-a194-935964d44a9b
+            label: formatted_translation_output
+            type: string
+            value: formatted_translation_output
+            fileType: ''
+          label: ''
+          value: ''
+        label: 统一格式输出
+        parentNode: true
+        value: spark-llm::0684dc85-57de-4259-9200-2922c7c56c28
+      - children:
+        - references:
+          - originId: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+            children: [
+              ]
+            id: 6f8c4cd2-073a-432f-84ba-76622aff5e10
+            label: AGENT_USER_INPUT
+            type: string
+            value: AGENT_USER_INPUT
+            fileType: ''
+          label: ''
+          value: ''
+        label: 开始
+        parentNode: true
+        value: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+      - children:
+        - references:
+          - originId: spark-llm::22dd670b-eef4-4953-bf74-09c66316c3cc
+            id: a39ccd29-018b-452d-a46d-33559dda97c3
+            label: japanese_translation
+            type: string
+            value: japanese_translation
+            fileType: ''
+          label: ''
+          value: ''
+        label: 翻译为日文
+        parentNode: true
+        value: spark-llm::22dd670b-eef4-4953-bf74-09c66316c3cc
+      - children:
+        - references:
+          - originId: spark-llm::25e4f1b3-92a2-4a1b-91c1-668db370d9e3
+            id: 66e623ac-6150-4389-834d-8c7054e0ccb2
+            label: translated_text_en
+            type: string
+            value: translated_text_en
+            fileType: ''
+          label: ''
+          value: ''
+        label: 翻译为英文
+        parentNode: true
+        value: spark-llm::25e4f1b3-92a2-4a1b-91c1-668db370d9e3
+      - children:
+        - references:
+          - originId: spark-llm::2facc93d-c8b1-411e-8fdd-b906ac94c0a3
+            id: 0e5b5e6a-f1a1-4f84-95de-ff222e61d5d3
+            label: translation_qa_result
+            type: string
+            value: translation_qa_result
+            fileType: ''
+          label: ''
+          value: ''
+        label: 质量检查与校对
+        parentNode: true
+        value: spark-llm::2facc93d-c8b1-411e-8fdd-b906ac94c0a3
+      - children:
+        - references:
+          - originId: spark-llm::a1fd29d6-8bd6-46d4-a612-575d032750f0
+            id: 3358c901-8593-4918-be9a-1f1ef3638a0a
+            label: korean_translation
+            type: string
+            value: korean_translation
+            fileType: ''
+          label: ''
+          value: ''
+        label: 翻译为韩文
+        parentNode: true
+        value: spark-llm::a1fd29d6-8bd6-46d4-a612-575d032750f0
+      status: ''
+      nodeMeta:
+        aliasName: 结束节点
+        nodeType: 基础节点
+      inputs:
+      - id: node-end::cda617af-551e-462e-b3b8-3bb9a041bf88-in-agg-1
+        name: formatted_translation_output
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: formatted_translation_output
+              id: f545dbbd-c3d5-406b-a194-935964d44a9b
+              nodeId: spark-llm::0684dc85-57de-4259-9200-2922c7c56c28
+            contentErrMsg: ''
+        required: false
+        disabled: false
+      outputs: [
+        ]
+      nodeParam:
+        template: '{{formatted_translation_output}}'
+        streamOutput: true
+        templateErrMsg: ''
+        outputMode: 1
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/end-node-icon.png
+      description: ''
+      updatable: false
+  - id: spark-llm::25e4f1b3-92a2-4a1b-91c1-668db370d9e3
+    dragging: false
+    selected: false
+    width: 255
+    height: 123
+    position:
+      x: 436.5507368607955
+      y: 0
+    positionAbsolute:
+      x: 630
+      y: 286.5
+    type: 大模型
+    data:
+      allowInputReference: true
+      allowOutputReference: true
+      label: 翻译为英文
+      references:
+      - children:
+        - references:
+          - originId: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+            children: [
+              ]
+            id: 6f8c4cd2-073a-432f-84ba-76622aff5e10
+            label: AGENT_USER_INPUT
+            type: string
+            value: AGENT_USER_INPUT
+            fileType: ''
+          label: ''
+          value: ''
+        label: 开始
+        parentNode: true
+        value: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+      status: ''
+      nodeMeta:
+        aliasName: 大模型
+        nodeType: 基础节点
+      inputs:
+      - id: spark-llm::25e4f1b3-92a2-4a1b-91c1-668db370d9e3-in-1
+        name: AGENT_USER_INPUT
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: AGENT_USER_INPUT
+              id: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783-AGENT_USER_INPUT
+              nodeId: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+            contentErrMsg: ''
+        required: false
+        disabled: false
+      outputs:
+      - id: 66e623ac-6150-4389-834d-8c7054e0ccb2
+        name: translated_text_en
+        nameErrMsg: ''
+        schema:
+          type: string
+          description: 英文翻译文本
+          default: 英文翻译文本
+        required: false
+        deleteDisabled: false
+      nodeParam:
+        template: 请将以下文本翻译为英文：{{AGENT_USER_INPUT}}
+        topK: 4
+        modelId: 141
+        enableChatHistoryV2:
+          isEnabled: false
+          rounds: 1
+        auditing: default
+        llmId: 141
+        url: wss://maas-api.cn-huabei-1.xf-yun.com/v1.1/chat
+        multiMode: false
+        uid: '18882374495'
+        modelName: DeepSeek-V3
+        patchId: '0'
+        isThink: false
+        templateErrMsg: ''
+        searchDisable: true
+        domain: xdeepseekv3
+        appId: 12a0a7e2
+        maxTokens: 8192
+        temperature: 0.5
+        model: spark
+        modelEnabled: true
+        serviceId: xdeepseekv3
+        respFormat: 0
+        llmIdErrMsg: ''
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/largeModelIcon.png
+      description: ''
+      updatable: false
+  - id: spark-llm::22dd670b-eef4-4953-bf74-09c66316c3cc
+    dragging: false
+    selected: false
+    width: 255
+    height: 123
+    position:
+      x: 436.5507923473011
+      y: 213.8145169344815
+    positionAbsolute:
+      x: 930
+      y: 286.5
+    type: 大模型
+    data:
+      allowInputReference: true
+      allowOutputReference: true
+      label: 翻译为日文
+      references:
+      - children:
+        - references:
+          - originId: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+            children: [
+              ]
+            id: 6f8c4cd2-073a-432f-84ba-76622aff5e10
+            label: AGENT_USER_INPUT
+            type: string
+            value: AGENT_USER_INPUT
+            fileType: ''
+          label: ''
+          value: ''
+        label: 开始
+        parentNode: true
+        value: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+      status: ''
+      nodeMeta:
+        aliasName: 大模型
+        nodeType: 基础节点
+      inputs:
+      - id: spark-llm::22dd670b-eef4-4953-bf74-09c66316c3cc-in-1
+        name: AGENT_USER_INPUT
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: AGENT_USER_INPUT
+              id: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783-AGENT_USER_INPUT
+              nodeId: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+            contentErrMsg: ''
+        required: false
+        disabled: false
+      outputs:
+      - id: a39ccd29-018b-452d-a46d-33559dda97c3
+        name: japanese_translation
+        nameErrMsg: ''
+        schema:
+          type: string
+          description: 日文翻译
+          default: 日文翻译
+        required: false
+        deleteDisabled: false
+      nodeParam:
+        template: 请将以下文本翻译为日文：{{AGENT_USER_INPUT}}
+        topK: 4
+        modelId: 141
+        enableChatHistoryV2:
+          isEnabled: false
+          rounds: 1
+        auditing: default
+        llmId: 141
+        url: wss://maas-api.cn-huabei-1.xf-yun.com/v1.1/chat
+        multiMode: false
+        uid: '18882374495'
+        modelName: DeepSeek-V3
+        patchId: '0'
+        isThink: false
+        templateErrMsg: ''
+        searchDisable: true
+        domain: xdeepseekv3
+        appId: 12a0a7e2
+        maxTokens: 8192
+        temperature: 0.5
+        model: spark
+        modelEnabled: true
+        serviceId: xdeepseekv3
+        respFormat: 0
+        llmIdErrMsg: ''
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/largeModelIcon.png
+      description: ''
+      updatable: false
+  - id: spark-llm::a1fd29d6-8bd6-46d4-a612-575d032750f0
+    dragging: false
+    selected: false
+    width: 255
+    height: 123
+    position:
+      x: 436.5507368607955
+      y: 427.629033868963
+    positionAbsolute:
+      x: 1230
+      y: 286.5
+    type: 大模型
+    data:
+      allowInputReference: true
+      allowOutputReference: true
+      label: 翻译为韩文
+      references:
+      - children:
+        - references:
+          - originId: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+            children: [
+              ]
+            id: 6f8c4cd2-073a-432f-84ba-76622aff5e10
+            label: AGENT_USER_INPUT
+            type: string
+            value: AGENT_USER_INPUT
+            fileType: ''
+          label: ''
+          value: ''
+        label: 开始
+        parentNode: true
+        value: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+      status: ''
+      nodeMeta:
+        aliasName: 大模型
+        nodeType: 基础节点
+      inputs:
+      - id: spark-llm::a1fd29d6-8bd6-46d4-a612-575d032750f0-in-1
+        name: AGENT_USER_INPUT
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: AGENT_USER_INPUT
+              id: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783-AGENT_USER_INPUT
+              nodeId: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+            contentErrMsg: ''
+        required: false
+        disabled: false
+      outputs:
+      - id: 3358c901-8593-4918-be9a-1f1ef3638a0a
+        name: korean_translation
+        nameErrMsg: ''
+        schema:
+          type: string
+          description: 韩文翻译
+          default: 韩文翻译
+        required: false
+        deleteDisabled: false
+      nodeParam:
+        template: |-
+          请将以下文本翻译成韩文：
+
+          {{AGENT_USER_INPUT}}
+        topK: 4
+        modelId: 141
+        enableChatHistoryV2:
+          isEnabled: false
+          rounds: 1
+        auditing: default
+        llmId: 141
+        url: wss://maas-api.cn-huabei-1.xf-yun.com/v1.1/chat
+        multiMode: false
+        uid: '18882374495'
+        modelName: DeepSeek-V3
+        patchId: '0'
+        isThink: false
+        templateErrMsg: ''
+        searchDisable: true
+        domain: xdeepseekv3
+        appId: 12a0a7e2
+        maxTokens: 8192
+        temperature: 0.5
+        model: spark
+        modelEnabled: true
+        serviceId: xdeepseekv3
+        respFormat: 0
+        llmIdErrMsg: ''
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/largeModelIcon.png
+      description: ''
+      updatable: false
+  - id: spark-llm::2facc93d-c8b1-411e-8fdd-b906ac94c0a3
+    dragging: false
+    selected: false
+    width: 361
+    height: 123
+    position:
+      x: 873.1015292080965
+      y: 213.8145169344815
+    positionAbsolute:
+      x: 1530
+      y: 286.5
+    type: 大模型
+    data:
+      allowInputReference: true
+      allowOutputReference: true
+      label: 质量检查与校对
+      references:
+      - children:
+        - references:
+          - originId: spark-llm::25e4f1b3-92a2-4a1b-91c1-668db370d9e3
+            id: 66e623ac-6150-4389-834d-8c7054e0ccb2
+            label: translated_text_en
+            type: string
+            value: translated_text_en
+            fileType: ''
+          label: ''
+          value: ''
+        label: 翻译为英文
+        parentNode: true
+        value: spark-llm::25e4f1b3-92a2-4a1b-91c1-668db370d9e3
+      - children:
+        - references:
+          - originId: spark-llm::a1fd29d6-8bd6-46d4-a612-575d032750f0
+            id: 3358c901-8593-4918-be9a-1f1ef3638a0a
+            label: korean_translation
+            type: string
+            value: korean_translation
+            fileType: ''
+          label: ''
+          value: ''
+        label: 翻译为韩文
+        parentNode: true
+        value: spark-llm::a1fd29d6-8bd6-46d4-a612-575d032750f0
+      - children:
+        - references:
+          - originId: spark-llm::22dd670b-eef4-4953-bf74-09c66316c3cc
+            id: a39ccd29-018b-452d-a46d-33559dda97c3
+            label: japanese_translation
+            type: string
+            value: japanese_translation
+            fileType: ''
+          label: ''
+          value: ''
+        label: 翻译为日文
+        parentNode: true
+        value: spark-llm::22dd670b-eef4-4953-bf74-09c66316c3cc
+      - children:
+        - references:
+          - originId: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+            children: [
+              ]
+            id: 6f8c4cd2-073a-432f-84ba-76622aff5e10
+            label: AGENT_USER_INPUT
+            type: string
+            value: AGENT_USER_INPUT
+            fileType: ''
+          label: ''
+          value: ''
+        label: 开始
+        parentNode: true
+        value: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+      status: ''
+      nodeMeta:
+        aliasName: 大模型
+        nodeType: 基础节点
+      inputs:
+      - id: spark-llm::2facc93d-c8b1-411e-8fdd-b906ac94c0a3-in-1
+        name: translated_text_en
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: translated_text_en
+              id: spark-llm::25e4f1b3-92a2-4a1b-91c1-668db370d9e3-translated_text_en
+              nodeId: spark-llm::25e4f1b3-92a2-4a1b-91c1-668db370d9e3
+            contentErrMsg: ''
+        required: false
+        disabled: false
+      - id: spark-llm::2facc93d-c8b1-411e-8fdd-b906ac94c0a3-in-2
+        name: korean_translation
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: korean_translation
+              id: spark-llm::a1fd29d6-8bd6-46d4-a612-575d032750f0-korean_translation
+              nodeId: spark-llm::a1fd29d6-8bd6-46d4-a612-575d032750f0
+            contentErrMsg: ''
+        required: false
+        disabled: false
+      - id: spark-llm::2facc93d-c8b1-411e-8fdd-b906ac94c0a3-in-3
+        name: japanese_translation
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: japanese_translation
+              id: spark-llm::22dd670b-eef4-4953-bf74-09c66316c3cc-japanese_translation
+              nodeId: spark-llm::22dd670b-eef4-4953-bf74-09c66316c3cc
+            contentErrMsg: ''
+        required: false
+        disabled: false
+      outputs:
+      - id: 0e5b5e6a-f1a1-4f84-95de-ff222e61d5d3
+        name: translation_qa_result
+        nameErrMsg: ''
+        schema:
+          type: string
+          description: 译文质检
+          default: 译文质检
+        required: false
+        deleteDisabled: false
+      nodeParam:
+        template: 请根据 {{translated_text_en}} 和 {{korean_translation}} 和 {{japanese_translation}}，对英文、日文、韩文的翻译结果进行质量检查和语言准确性校对。
+        topK: 4
+        modelId: 141
+        enableChatHistoryV2:
+          isEnabled: false
+          rounds: 1
+        auditing: default
+        llmId: 141
+        url: wss://maas-api.cn-huabei-1.xf-yun.com/v1.1/chat
+        multiMode: false
+        uid: '18882374495'
+        modelName: DeepSeek-V3
+        patchId: '0'
+        isThink: false
+        templateErrMsg: ''
+        searchDisable: true
+        domain: xdeepseekv3
+        appId: 12a0a7e2
+        maxTokens: 8192
+        temperature: 0.5
+        model: spark
+        modelEnabled: true
+        serviceId: xdeepseekv3
+        respFormat: 0
+        llmIdErrMsg: ''
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/largeModelIcon.png
+      description: ''
+      updatable: false
+  - id: spark-llm::0684dc85-57de-4259-9200-2922c7c56c28
+    dragging: false
+    selected: false
+    width: 255
+    height: 123
+    position:
+      x: 1415.5132501775568
+      y: 213.8145169344815
+    positionAbsolute:
+      x: 1830
+      y: 286.5
+    type: 大模型
+    data:
+      allowInputReference: true
+      allowOutputReference: true
+      label: 统一格式输出
+      references:
+      - children:
+        - references:
+          - originId: spark-llm::2facc93d-c8b1-411e-8fdd-b906ac94c0a3
+            id: 0e5b5e6a-f1a1-4f84-95de-ff222e61d5d3
+            label: translation_qa_result
+            type: string
+            value: translation_qa_result
+            fileType: ''
+          label: ''
+          value: ''
+        label: 质量检查与校对
+        parentNode: true
+        value: spark-llm::2facc93d-c8b1-411e-8fdd-b906ac94c0a3
+      - children:
+        - references:
+          - originId: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+            children: [
+              ]
+            id: 6f8c4cd2-073a-432f-84ba-76622aff5e10
+            label: AGENT_USER_INPUT
+            type: string
+            value: AGENT_USER_INPUT
+            fileType: ''
+          label: ''
+          value: ''
+        label: 开始
+        parentNode: true
+        value: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+      - children:
+        - references:
+          - originId: spark-llm::22dd670b-eef4-4953-bf74-09c66316c3cc
+            id: a39ccd29-018b-452d-a46d-33559dda97c3
+            label: japanese_translation
+            type: string
+            value: japanese_translation
+            fileType: ''
+          label: ''
+          value: ''
+        label: 翻译为日文
+        parentNode: true
+        value: spark-llm::22dd670b-eef4-4953-bf74-09c66316c3cc
+      - children:
+        - references:
+          - originId: spark-llm::25e4f1b3-92a2-4a1b-91c1-668db370d9e3
+            id: 66e623ac-6150-4389-834d-8c7054e0ccb2
+            label: translated_text_en
+            type: string
+            value: translated_text_en
+            fileType: ''
+          label: ''
+          value: ''
+        label: 翻译为英文
+        parentNode: true
+        value: spark-llm::25e4f1b3-92a2-4a1b-91c1-668db370d9e3
+      - children:
+        - references:
+          - originId: spark-llm::a1fd29d6-8bd6-46d4-a612-575d032750f0
+            id: 3358c901-8593-4918-be9a-1f1ef3638a0a
+            label: korean_translation
+            type: string
+            value: korean_translation
+            fileType: ''
+          label: ''
+          value: ''
+        label: 翻译为韩文
+        parentNode: true
+        value: spark-llm::a1fd29d6-8bd6-46d4-a612-575d032750f0
+      status: ''
+      nodeMeta:
+        aliasName: 大模型
+        nodeType: 基础节点
+      inputs:
+      - id: spark-llm::0684dc85-57de-4259-9200-2922c7c56c28-in-1
+        name: translation_qa_result
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              name: translation_qa_result
+              id: spark-llm::2facc93d-c8b1-411e-8fdd-b906ac94c0a3-translation_qa_result
+              nodeId: spark-llm::2facc93d-c8b1-411e-8fdd-b906ac94c0a3
+            contentErrMsg: ''
+        required: false
+        disabled: false
+      outputs:
+      - id: f545dbbd-c3d5-406b-a194-935964d44a9b
+        name: formatted_translation_output
+        nameErrMsg: ''
+        schema:
+          type: string
+          description: 格式化译文
+          default: 格式化译文
+        required: false
+        deleteDisabled: false
+      nodeParam:
+        template: 请将 {{translation_qa_result}} 将经过校对的多语言翻译结果进行标准化格式处理。
+        topK: 4
+        modelId: 141
+        enableChatHistoryV2:
+          isEnabled: false
+          rounds: 1
+        auditing: default
+        llmId: 141
+        url: wss://maas-api.cn-huabei-1.xf-yun.com/v1.1/chat
+        multiMode: false
+        uid: '18882374495'
+        modelName: DeepSeek-V3
+        patchId: '0'
+        isThink: false
+        templateErrMsg: ''
+        searchDisable: true
+        domain: xdeepseekv3
+        appId: 12a0a7e2
+        maxTokens: 8192
+        temperature: 0.5
+        model: spark
+        modelEnabled: true
+        serviceId: xdeepseekv3
+        respFormat: 0
+        llmIdErrMsg: ''
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/largeModelIcon.png
+      description: ''
+      updatable: false
+  edges:
+  - source: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+    sourceHandle: ''
+    target: spark-llm::25e4f1b3-92a2-4a1b-91c1-668db370d9e3
+    type: customEdge
+    id: reactflow__edge-node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783-spark-llm::25e4f1b3-92a2-4a1b-91c1-668db370d9e3
+    markerEnd:
+      color: '#6356EA'
+      type: arrow
+    data:
+      edgeType: curve
+  - source: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+    sourceHandle: ''
+    target: spark-llm::22dd670b-eef4-4953-bf74-09c66316c3cc
+    type: customEdge
+    id: reactflow__edge-node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783-spark-llm::22dd670b-eef4-4953-bf74-09c66316c3cc
+    markerEnd:
+      color: '#6356EA'
+      type: arrow
+    data:
+      edgeType: curve
+  - source: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+    sourceHandle: ''
+    target: spark-llm::a1fd29d6-8bd6-46d4-a612-575d032750f0
+    type: customEdge
+    id: reactflow__edge-node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783-spark-llm::a1fd29d6-8bd6-46d4-a612-575d032750f0
+    markerEnd:
+      color: '#6356EA'
+      type: arrow
+    data:
+      edgeType: curve
+  - source: spark-llm::25e4f1b3-92a2-4a1b-91c1-668db370d9e3
+    sourceHandle: ''
+    target: spark-llm::2facc93d-c8b1-411e-8fdd-b906ac94c0a3
+    type: customEdge
+    id: reactflow__edge-spark-llm::25e4f1b3-92a2-4a1b-91c1-668db370d9e3-spark-llm::2facc93d-c8b1-411e-8fdd-b906ac94c0a3
+    markerEnd:
+      color: '#6356EA'
+      type: arrow
+    data:
+      edgeType: curve
+  - source: spark-llm::22dd670b-eef4-4953-bf74-09c66316c3cc
+    sourceHandle: ''
+    target: spark-llm::2facc93d-c8b1-411e-8fdd-b906ac94c0a3
+    type: customEdge
+    id: reactflow__edge-spark-llm::22dd670b-eef4-4953-bf74-09c66316c3cc-spark-llm::2facc93d-c8b1-411e-8fdd-b906ac94c0a3
+    markerEnd:
+      color: '#6356EA'
+      type: arrow
+    data:
+      edgeType: curve
+  - source: spark-llm::a1fd29d6-8bd6-46d4-a612-575d032750f0
+    sourceHandle: ''
+    target: spark-llm::2facc93d-c8b1-411e-8fdd-b906ac94c0a3
+    type: customEdge
+    id: reactflow__edge-spark-llm::a1fd29d6-8bd6-46d4-a612-575d032750f0-spark-llm::2facc93d-c8b1-411e-8fdd-b906ac94c0a3
+    markerEnd:
+      color: '#6356EA'
+      type: arrow
+    data:
+      edgeType: curve
+  - source: spark-llm::2facc93d-c8b1-411e-8fdd-b906ac94c0a3
+    sourceHandle: ''
+    target: spark-llm::0684dc85-57de-4259-9200-2922c7c56c28
+    type: customEdge
+    id: reactflow__edge-spark-llm::2facc93d-c8b1-411e-8fdd-b906ac94c0a3-spark-llm::0684dc85-57de-4259-9200-2922c7c56c28
+    markerEnd:
+      color: '#6356EA'
+      type: arrow
+    data:
+      edgeType: curve
+  - source: spark-llm::0684dc85-57de-4259-9200-2922c7c56c28
+    sourceHandle: ''
+    target: node-end::cda617af-551e-462e-b3b8-3bb9a041bf88
+    type: customEdge
+    id: reactflow__edge-spark-llm::0684dc85-57de-4259-9200-2922c7c56c28-node-end::cda617af-551e-462e-b3b8-3bb9a041bf88
+    markerEnd:
+      color: '#6356EA'
+      type: arrow
+    data:
+      edgeType: curve
